@@ -87,6 +87,9 @@ html{overscroll-behavior:none}body{margin:0;min-height:100vh;touch-action:manipu
 .badge{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:12px;background:#EAF4FD;font-size:13px;font-weight:800;color:var(--mid)}
 .badge.off{background:#F1F3F6;color:#A3AEBD}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.row.pair .btn{flex:1 1 0;padding:0 12px;white-space:nowrap}
+.btn.site{width:100%;margin-top:14px;background:#EAF4FD;color:var(--mid);box-shadow:0 5px 0 #C5DDF2}
+.copied{font-size:13px;color:#3D4C66;margin-top:8px}.copied:empty{display:none}
 .conf{position:fixed;top:-20px;width:10px;height:14px;z-index:7;pointer-events:none;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 .ring{fill:none;stroke:#0EE0C4;stroke-width:6;transform-box:fill-box;transform-origin:center;animation:ring 1.4s ease-out infinite}
@@ -378,11 +381,10 @@ function final(won,st){
   panel(`${X_BTN}${stars(won?st:0)}<h1>${title}</h1><div class="score">${score}</div>${isBest&&score>0?'<div class="best">New personal best!</div>':(Math.max(prev,score)?`<div class="best">Personal best: ${Math.max(prev,score)}</div>`:'')}
     <div class="stat"><span>Level ${lv+1} of 3</span><span>Wrong taps ${misses}</span><span>Pings used ${pingsUsed}</span></div>
     ${gridHTML()}<div class="badges">${earned.map(([b,on])=>`<span class="badge${on?'':' off'}" title="${b[1]}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${b[3]}</svg>${b[0]}</span>`).join('')}</div>
-    <p>${msg}</p><div class="row"><button class="btn" id="again">Play again</button><a class="btn ghost" href="${URL_CTA}" target="_blank" rel="noopener">See how we track equipment <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
-    <p style="margin:12px 0 0;font-size:13px"><button class="btn ghost" id="share" style="min-height:40px;font-size:14px">Copy my result</button> <span id="copied"></span></p>`);
+    <p>${msg}</p><div class="row pair"><button class="btn" id="again">Play again</button><button class="btn ghost" id="share">Copy my result</button></div><div id="copied" class="copied"></div><a class="btn site" href="${URL_CTA}" target="_blank" rel="noopener">See how we track equipment <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>`);
   $('again').onclick=newGame;
   $('close').onclick=()=>{$('ov').classList.add('hidden');$('ping').classList.add('hidden');$('pause').classList.add('hidden');$('replay').classList.remove('hidden')};
-  $('share').onclick=async()=>{const t=shareText();try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied'}catch(e){$('copied').textContent='Copy blocked here. Select and copy:';const pre=document.createElement('pre');pre.style.cssText='text-align:left;font-size:13px;white-space:pre-wrap;user-select:text;-webkit-user-select:text';pre.textContent=t;$('copied').after(pre)}};
+  $('share').onclick=async()=>{const t=shareText();try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied. Paste it in a comment!'}catch(e){$('copied').textContent='Copy blocked here. Select and copy:';const pre=document.createElement('pre');pre.style.cssText='text-align:left;font-size:13px;white-space:pre-wrap;user-select:text;-webkit-user-select:text';pre.textContent=t;$('copied').after(pre)}};
 }
 $('replay').addEventListener('click',newGame);
 
