@@ -375,10 +375,10 @@ function final(won,st){
   const title=won?'Lot cleared!':'Time’s up!';
   const msg=won?'You found every piece of equipment. On a real site you wouldn’t have to search: trackers and BLE tags show every tractor, trailer and tool on one map.'
     :`You reached level ${lv+1} and found ${found} of ${targets.length} here. The rings show where the rest were hiding. With trackers and BLE tags, ZenduONE would have shown you all of them on one map.`;
-  panel(`${X_BTN}${stars(won?st:0)}<h1>${title}</h1><div class="score">${score}</div>${isBest&&score>0?'<div class="best">New personal best!</div>':`<div class="best">Personal best: ${Math.max(prev,score)}</div>`}
+  panel(`${X_BTN}${stars(won?st:0)}<h1>${title}</h1><div class="score">${score}</div>${isBest&&score>0?'<div class="best">New personal best!</div>':(Math.max(prev,score)?`<div class="best">Personal best: ${Math.max(prev,score)}</div>`:'')}
     <div class="stat"><span>Level ${lv+1} of 3</span><span>Wrong taps ${misses}</span><span>Pings used ${pingsUsed}</span></div>
     ${gridHTML()}<div class="badges">${earned.map(([b,on])=>`<span class="badge${on?'':' off'}" title="${b[1]}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${b[3]}</svg>${b[0]}</span>`).join('')}</div>
-    <p>${msg}</p><div class="row"><button class="btn" id="again">Play again</button><a class="btn ghost" href="${URL_CTA}" target="_blank" rel="noopener">See how it works</a></div>
+    <p>${msg}</p><div class="row"><button class="btn" id="again">Play again</button><a class="btn ghost" href="${URL_CTA}" target="_blank" rel="noopener">See how we track equipment <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
     <p style="margin:12px 0 0;font-size:13px"><button class="btn ghost" id="share" style="min-height:40px;font-size:14px">Copy my result</button> <span id="copied"></span></p>`);
   $('again').onclick=newGame;
   $('close').onclick=()=>{$('ov').classList.add('hidden');$('ping').classList.add('hidden');$('pause').classList.add('hidden');$('replay').classList.remove('hidden')};
