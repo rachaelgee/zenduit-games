@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Equipment is hiding all over the farm. Find it before the clock runs out. 3 levels, about 2 minutes.">
+<meta name="description" content="A 30-second Zenduit game: find farm equipment by hand, then switch on tracking and see the difference.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lost on the Lot: a Zenduit game">
-<meta property="og:description" content="Equipment is hiding all over the farm. Find it before the clock runs out. Can you clear all 3 levels?">
+<meta property="og:description" content="30 seconds. Find the equipment by hand, then switch on Zenduit tracking and see the difference.">
 <meta property="og:image" content="https://zenduit-games.vercel.app/lost-on-the-lot/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
 <meta property="og:url" content="https://zenduit-games.vercel.app/lost-on-the-lot">
@@ -88,7 +88,7 @@ html{overscroll-behavior:none}body{margin:0;min-height:100vh;touch-action:manipu
 .badge.off{background:#F1F3F6;color:#A3AEBD}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .row.pair .btn{flex:1 1 0;padding:0 12px;white-space:nowrap}
-.btn.site{width:100%;margin-top:14px;background:#EAF4FD;color:var(--mid);box-shadow:0 5px 0 #C5DDF2}
+.btn.site{width:100%;margin-top:14px;min-height:56px;font-size:17px}
 .copied{font-size:13px;color:#3D4C66;margin-top:8px}.copied:empty{display:none}
 .conf{position:fixed;top:-20px;width:10px;height:14px;z-index:7;pointer-events:none;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
@@ -121,16 +121,33 @@ html{overscroll-behavior:none}body{margin:0;min-height:100vh;touch-action:manipu
 .node.done i{background:var(--blue);color:#fff}.node.next i{background:#FFC466;color:#000F2B;animation:beat 1s infinite}
 .node .st{display:flex;gap:1px}.node .st svg{width:13px;height:13px}
 .lk{height:5px;width:26px;background:#E3E9F1;border-radius:4px;margin-top:19px}.lk.done{background:var(--blue)}
+.pill.on{background:linear-gradient(#16C2AC,var(--teal))}.pill.on small{color:#E0FFF9}
+.alert{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#fff;color:var(--ink);border-left:6px solid var(--red);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;line-height:1.25;box-shadow:0 8px 20px rgba(0,0,0,.3);width:max-content;max-width:92%;animation:drop .35s cubic-bezier(.2,1.4,.4,1);pointer-events:none}
+.alert b{display:block;font-weight:900;font-size:14px}.alert.ok{border-color:var(--teal)}.alert svg{flex:none}
+@keyframes drop{from{transform:translate(-50%,-30px);opacity:0}}
+.switch{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,15,43,.5);pointer-events:none}
+.switch>div{background:#fff;color:var(--ink);border-radius:20px;padding:18px 22px;text-align:center;font-weight:600;max-width:82%;box-shadow:0 10px 0 rgba(0,0,0,.25);animation:in .35s cubic-bezier(.2,1.4,.4,1)}
+.switch h3{margin:4px 0 6px;font-size:clamp(22px,5vw,32px);font-weight:900;color:var(--blue);letter-spacing:-.02em}.switch p{margin:0;color:#3D4C66;font-size:14px}
+.pinG{transform-box:fill-box;transform-origin:50% 100%;animation:pin .5s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes pin{from{transform:translateY(-40px) scale(.3);opacity:0}}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.cmp>div{border-radius:14px;padding:10px 8px;background:#F1F3F6;font-size:12px;font-weight:700;color:#5B6B83}
+.cmp>div.z{background:#EAF4FD;color:var(--mid)}
+.cmp b{display:block;font-size:26px;font-weight:900;color:var(--ink);line-height:1.1;margin:2px 0}.cmp>div.z b{color:var(--blue)}
+.take{list-style:none;padding:0;margin:0 0 4px;text-align:left;display:grid;gap:9px}
+.take li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.35;color:#3D4C66}.take li b{color:var(--ink)}
+.take svg{flex:none;margin-top:1px}
+.row.pair .btn.ghost{min-height:46px}
 .hidden{display:none!important}
 @media(max-width:820px){.app{gap:8px}.main{grid-template-columns:minmax(0,1fr);gap:8px}
  .stage{border-width:3px;border-radius:18px;width:min(100%,calc((100vh - 196px)*.75));width:min(100%,calc((100dvh - 196px)*.75))}#scene{max-height:none}
  .tray{order:-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}.tray::-webkit-scrollbar{display:none}.tray h2{display:none}
  .item{flex:1 0 72px;border-radius:12px}
  .item{grid-template-columns:1fr;justify-items:center;padding:5px 4px;font-size:11px;line-height:1.15;text-align:center;gap:1px;position:relative}.item svg{width:40px;height:28px}.item .ok{position:absolute;top:3px;right:3px;width:15px;height:15px;background-size:11px}}
-@media(max-width:520px){.hud{gap:5px;padding:6px 8px 12px}.hud img,#lvlPill{display:none}.pill{padding:5px 8px}.pill small{font-size:10px}.btn.icon{min-width:40px;min-height:40px}.btn.ping{min-height:40px;padding:0 12px}.panel{border-radius:20px}}
+@media(max-width:520px){.hud{gap:5px;padding:6px 8px 12px}.hud img{display:none}.hud{flex-wrap:nowrap}.pill{padding:5px 7px;font-size:15px;gap:4px}.pill{padding:5px 8px}.pill small{font-size:10px}.btn.icon{min-width:40px;min-height:40px}.btn.ping{min-height:40px;padding:0 12px}.panel{border-radius:20px}}
 .rotate{display:none}
 @media(orientation:landscape) and (max-height:500px){.rotate{display:grid;position:fixed;inset:0;z-index:20;background:#000F2B;place-items:center;text-align:center;padding:24px;font-weight:800;font-size:18px}}
-@media(prefers-reduced-motion:reduce){.ring,.burst,.spark,.float,#time.low,.stage.shake,.cloud,.wob,.shim,#replay,.count span,.conf,.rs.rustle,.leaf,.node.next i{animation:none}.cvi{transition:none}}
+@media(prefers-reduced-motion:reduce){.ring,.burst,.spark,.float,#time.low,.stage.shake,.cloud,.wob,.shim,#replay,.count span,.conf,.rs.rustle,.leaf,.node.next i,.pinG,.alert,.switch>div{animation:none}.cvi{transition:none}}
 </style>
 </head>
 <body>
@@ -197,11 +214,10 @@ html{overscroll-behavior:none}body{margin:0;min-height:100vh;touch-action:manipu
 <div class="app">
   <div class="hud">
     <img src="/assets/logo.png" alt="Zenduit">
-    <div class="pill" id="lvlPill"><small>Level</small><span id="lvl">1/3</span></div>
+    <div class="pill" id="trk"><small>Tracking</small><span id="trkS">OFF</span></div>
     <div class="pill"><small>Score</small><span id="sc">0</span></div>
     <div class="pill" id="time"><small>Time</small><span id="tm">40</span></div>
     <span class="sp"></span>
-    <button class="btn ping" id="ping" aria-label="Ping a tag"><svg viewBox="-22 -22 44 44" width="22" height="22"><use href="#radar"/></svg><span id="pn">1</span></button>
     <button class="btn hidden" id="replay">Play again</button>
     <button class="btn icon" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24" width="20" height="20" fill="#fff"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
     <button class="btn icon" id="snd" aria-label="Sound on"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path id="mute" class="hidden" d="M16 9l6 6M22 9l-6 6"/></svg></button>
@@ -212,6 +228,8 @@ html{overscroll-behavior:none}body{margin:0;min-height:100vh;touch-action:manipu
       <svg id="scene" viewBox="0 0 900 1200" role="img" aria-label="Farm seen from above"></svg>
       <div class="toast hidden" id="toast"></div>
       <div class="count hidden" id="count"></div>
+      <div class="alert hidden" id="alert"></div>
+      <div class="switch hidden" id="switch"><div><svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#2188D9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/></svg><h3>Zenduit tracking: ON</h3><p>Trackers and BLE tags put every item on the map, even under trees and tarps.</p></div></div>
     </div>
     <div class="tray"><h2 id="trayH">Find these</h2><div id="list" style="display:contents"></div></div>
   </div>
@@ -222,29 +240,35 @@ html{overscroll-behavior:none}body{margin:0;min-height:100vh;touch-action:manipu
 <script>
 {
 const ITEMS={gen:'Generator',ttr:'Tool trailer',tbx:'Toolbox',pmp:'Water pump',spr:'Sprayer',lad:'Ladder',flt:'Flatbed trailer',wld:'Welder',atv:'ATV',wbr:'Wheelbarrow',saw:'Chainsaw',cmp:'Air compressor',pwr:'Pressure washer',fuel:'Fuel can',lgt:'Light tower',skd:'Skid steer',mix:'Cement mixer',reel:'Hose reel'};
-const LEVELS=[{n:4,t:40,name:'Morning shift'},{n:5,t:40,name:'Midday rush'},{n:6,t:45,name:'Sunset sweep'}];
+const TOOLS=['tbx','saw','lad','wld','pwr','fuel','reel','cmp','wbr','pmp'];/* small kit: BLE tags. The rest: trackers */
+const P1T=12,P2T=18,N1=3,N2=3,AL_MS=7000,ALERT_AT=4,RUNNERS=['skd','atv','flt','ttr','lgt'];
 const SLOTS=[[330,612,0],[520,790,20],[700,830,-10],[848,470,90],[120,470,0],[275,770,30],[62,840,-20],[450,372,0],[640,350,15],[150,352,0],[575,1010,0],[760,1085,-30],[530,1140,0],[250,1050,0],[815,965,0],[380,900,0]];
 const COVER={0:[26,18],1:[-24,-16],2:[22,-20],3:[-20,22],4:[26,-20],5:[-24,18],6:[24,-8],7:[-22,-14],8:[20,20],9:[-26,10],10:[24,-18],11:[-28,-16],12:[28,18],13:[-24,-22],14:[-26,-22],15:[-30,8]};
 const TREES=[[40,410],[95,395],[30,560],[60,960],[110,1010],[300,680],[250,560],[880,880],[860,1010],[700,980],[650,1160],[830,1160],[340,1170],[200,1160],[880,320],[470,980],[620,1080],[880,760],[30,700],[350,40],[470,240],[540,90],[20,1110]];
 const DECOY=[['hay',80,120],['hay',140,120],['hay',200,120],['hay',600,240],['hay',660,250],['crate',380,520],['crate',405,560],['barrel',470,700],['barrel',495,715],['barrel',240,480],['crate',740,910],['barrel',640,890],['crate',820,580],['hay',150,1150],['barrel',600,610],['crate',180,800],['bag',360,600],['bag',690,300],['bag',560,830],['bag',100,880],['bag',820,1020],['bucket',300,800],['bucket',620,560],['bucket',120,500],['bucket',760,1130],['tarp',500,1080],['tarp',300,380],['tarp',720,430],['trough',230,820],['trough',600,1140],['trough',830,540],['cone',480,860],['cone',780,900],['cone',340,1110],['cone',700,770],['pallet',520,470],['pallet',660,1000],['pallet',90,1060],['pallet',420,250],['barrel',840,400],['crate',260,1120],['bag',620,380]];
 const COWS=[[560,1080],[700,1060],[410,1050]];
-const URL_CTA='https://zenduit.com/solutions/asset-monitoring/?utm_source=linkedin&utm_medium=organic&utm_campaign=lost-on-the-lot-jan';
+const URL_CTA='https://zenduit.com/solutions/gps-asset-tracking/?utm_source=linkedin&utm_medium=organic&utm_campaign=lost-on-the-lot-jan';
+const GAME_URL='https://zenduit-games.vercel.app/lost-on-the-lot?utm_source=linkedin&utm_medium=share&utm_campaign=lost-on-the-lot-jan';
+const low=k=>k==='atv'?'ATV':ITEMS[k].toLowerCase();
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
 const rnd=n=>Math.floor(Math.random()*n),shuffle=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
-let targets=[],lv=0,left=0,score=0,pings=0,timer=null,lastFind=0,streak=0,running=false,paused=false,sound=true,ac=null,music=null,misses=0,pingsUsed=0,used=0,lvTotal=0,lvUsed=0,log=[],pokes=0;const GAME_URL='https://zenduit-games.vercel.app/lost-on-the-lot?utm_source=linkedin&utm_medium=share&utm_campaign=lost-on-the-lot-jan';const COARSE=matchMedia('(pointer:coarse)').matches,HIT=COARSE?60:50,CHIT=COARSE?34:30;
+const COARSE=matchMedia('(pointer:coarse)').matches,HIT=COARSE?60:50,CHIT=COARSE?34:30,RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let finished=false,targets=[],phase=1,left=0,score=0,timer=null,lastFind=0,streak=0,running=false,paused=false,sound=true,ac=null,music=null,misses=0,pokes=0,p2used=0,p1=null,alertS='pending',al=null;
 const G={get best(){try{return +localStorage.getItem('lotBest')||0}catch(e){return 0}},set best(v){try{localStorage.setItem('lotBest',v)}catch(e){}}};
 
 /* audio */
 function tone(f,d,type='sine',v=.18,at=0,to){if(!sound||!ac)return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
 const SFX={ding(){tone(988,.12,'triangle',.22);tone(1480,.22,'triangle',.2,.09)},combo(n){[784,988,1318,1568].slice(0,Math.min(4,n+1)).forEach((f,i)=>tone(f,.14,'triangle',.2,i*.06))},
- buzz(){tone(150,.22,'square',.1);tone(110,.2,'square',.08,.08)},ping(){[0,.35,.7].forEach((a,i)=>tone(1500,.45,'sine',.16/(i+1),a,1100))},
+ buzz(){tone(150,.22,'square',.1);tone(110,.2,'square',.08,.08)},pin(i){tone(880+i*120,.12,'triangle',.16)},
  tick(){tone(1200,.04,'square',.05)},cnt(){tone(660,.12,'triangle',.2)},go(){tone(990,.3,'triangle',.22)},
+ power(){[262,330,392,523,659,784].forEach((f,i)=>tone(f,.22,'triangle',.18,i*.07))},
+ alarm(){[0,.3,.6].forEach(a=>{tone(880,.14,'square',.08,a);tone(660,.14,'square',.08,a+.15)})},
  win(){[523,659,784,1046,1318].forEach((f,i)=>tone(f,.25,'triangle',.2,i*.1))},lose(){[392,330,262].forEach((f,i)=>tone(f,.3,'triangle',.18,i*.18))},click(){tone(500,.05,'triangle',.08)},
  rustle(){noise(.35,3200,.35)},flap(){noise(.28,900,.45);tone(260,.12,'triangle',.08)},thump(){tone(95,.16,'sine',.35)},
  moo(){tone(210,.75,'triangle',.12,0,125);tone(105,.75,'sawtooth',.035,0,64)},peek(){noise(.3,1400,.35);tone(660,.1,'triangle',.15,.15);tone(880,.14,'triangle',.15,.24)}};
 function noise(d,f,v){if(!sound||!ac)return;const b=ac.createBuffer(1,Math.floor(ac.sampleRate*d),ac.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length);const src=ac.createBufferSource();src.buffer=b;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f;bp.Q.value=.9;const g=ac.createGain();g.gain.value=v;src.connect(bp).connect(g).connect(ac.destination);src.start()}
 const MEL=[523,0,659,784,0,659,587,0,523,0,440,523,0,587,659,0],BASS=[131,131,165,165,147,147,110,110];
-function musicOn(){musicOff();let s=0;music=setInterval(()=>{if(!sound||!ac)return;const m=MEL[s%16];if(m)tone(m,.18,'triangle',.035);if(s%2===0)tone(BASS[(s/2)%8],.28,'sine',.06);s++},210)}
+function musicOn(ms=210){musicOff();let s=0;music=setInterval(()=>{if(!sound||!ac||paused)return;const m=MEL[s%16];if(m)tone(m,.18,'triangle',.035);if(s%2===0)tone(BASS[(s/2)%8],.28,'sine',.06);s++},ms)}
 function musicOff(){clearInterval(music);music=null}
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
@@ -254,6 +278,7 @@ function scene(){
   const field=(x,y,w,h,c,r,hl)=>{s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${c}"/>`;for(let i=y+16;i<y+h-6;i+=22)s+=`<path d="M${x+12} ${i+3}H${x+w-12}" stroke="${r}" stroke-width="8" stroke-linecap="round"/><path d="M${x+12} ${i}H${x+w-12}" stroke="${hl}" stroke-width="3" stroke-linecap="round" opacity=".7"/>`;s+=`<rect x="${x-6}" y="${y-6}" width="${w+12}" height="${h+12}" rx="18" fill="none" stroke="#7B5E45" stroke-width="3" stroke-dasharray="10 8"/>`};
   field(24,24,400,290,'#C9A86A','#9C7C45','#E2C78F');field(484,24,392,270,'#7CB342','#4F8A2A','#A5D468');field(24,920,350,256,'#AFCF5B','#83A73A','#CFE68A');
   s+=`<path d="M450 1210V860M450 880C450 820 520 780 600 760" stroke="#B7A77F" stroke-width="60" fill="none" stroke-linecap="round"/><path d="M450 1210V860M450 880C450 820 520 780 600 760" stroke="#D3C5A2" stroke-width="50" fill="none" stroke-linecap="round"/><path d="M450 1210V880" stroke="#B5A47D" stroke-width="4" stroke-dasharray="16 16"/>`;
+  s+=`<path id="route" d="M600 760C520 780 450 820 450 880V1260" fill="none" stroke="none"/>`;
   s+=`<rect x="256" y="414" width="552" height="462" rx="44" fill="#C4A974"/><rect x="262" y="420" width="540" height="450" rx="40" fill="#D8C08F"/><rect x="262" y="420" width="540" height="450" rx="40" filter="url(#noise)" opacity=".35"/>`;
   s+=`<ellipse cx="170" cy="645" rx="122" ry="82" fill="#C8B98A"/><ellipse cx="170" cy="645" rx="112" ry="72" fill="url(#pondG)"/><path class="shim" d="M100 625q25-12 50 0t50 0M120 665q25-12 50 0t50 0" stroke="#D6F3FF" stroke-width="4" fill="none" stroke-linecap="round"/>`;
   s+=`<g filter="url(#shL)"><rect x="300" y="446" width="180" height="120" rx="6" fill="url(#roofM)"/>`;for(let x=312;x<480;x+=16)s+=`<path d="M${x} 446v120" stroke="#5F737D" stroke-width="3" opacity=".5"/>`;
@@ -267,47 +292,59 @@ function scene(){
   s+=`<g id="items" filter="url(#sh)"></g><g id="covers" filter="url(#shL)"></g><g filter="url(#shL)">`;
   TREES.forEach(([x,y],i)=>{s+=`<g transform="translate(${x} ${y}) scale(${(.85+((x*7+y)%30)/100).toFixed(2)})"><use class="rs" id="tr${i}" href="#tree"/></g>`});
   s+=`</g><g filter="url(#blur)" opacity=".16"><ellipse class="cloud" cx="0" cy="300" rx="170" ry="90" fill="#0B2A12"/><ellipse class="cloud b" cx="0" cy="850" rx="210" ry="110" fill="#0B2A12"/></g>`;
-  s+=`<rect id="tint" width="900" height="1200" fill="url(#sunset)" opacity="0" style="mix-blend-mode:multiply;pointer-events:none"/><g id="fx"></g>`;
+  s+=`<rect id="tint" width="900" height="1200" fill="url(#sunset)" opacity="0" style="mix-blend-mode:multiply;pointer-events:none;transition:opacity 1.2s"/><g id="runner"></g><g id="pins"></g><g id="fx"></g>`;
   $('scene').innerHTML=s;
 }
 
+/* equipment: a no-repeat deck that favours items this player hasn't seen lately */
 function seenList(){try{return JSON.parse(localStorage.getItem('lotSeen')||'[]')}catch(e){return []}}
 function markSeen(keys){try{const s=seenList().filter(k=>!keys.includes(k)).concat(keys).slice(-18);localStorage.setItem('lotSeen',JSON.stringify(s))}catch(e){}}
 function makeDeck(){const seen=seenList();return Object.keys(ITEMS).map(k=>{const i=seen.indexOf(k);return [(i<0?-4:i)+Math.random()*9,k]}).sort((a,b)=>a[0]-b[0]).map(v=>v[1])}
-let deck=makeDeck();
-function setup(n){
-  if(deck.length<n)deck=deck.concat(makeDeck().filter(k=>!deck.includes(k)));
-  const keys=deck.splice(0,n),slots=shuffle([...SLOTS.keys()]).slice(0,n);
-  targets=keys.map((k,i)=>{const [x,y,r]=SLOTS[slots[i]];return {k,x,y,r,slot:slots[i],found:false}});
-  $('items').innerHTML=targets.map(t=>`<use href="#${t.k}" transform="translate(${t.x} ${t.y}) rotate(${t.r}) scale(.6)"/>`).join('');
-  const tarpI=rnd(targets.length);
-  targets.forEach((t,i)=>{const [dx,dy]=COVER[t.slot],m=Math.hypot(dx,dy),D=i===tarpI?36:40;t.cov={type:i===tarpI?'tarp':'tree',x:t.x+dx/m*D,y:t.y+dy/m*D,lifted:false};t.pinged=false});
-  $('covers').innerHTML=targets.map((t,i)=>{const c=t.cov;return c.type==='tarp'?`<g transform="translate(${c.x} ${c.y}) rotate(${t.r}) scale(1.05)"><use class="cvi" id="cv${i}" href="#tarp"/></g>`:`<g transform="translate(${c.x} ${c.y}) scale(.9)"><use class="cvi rs" id="cv${i}" href="#tree"/></g>`}).join('');
-  $('fx').innerHTML='';
-  $('list').innerHTML=targets.map((t,i)=>`<div class="item" id="it${i}"><svg viewBox="-60 -40 120 80"><use href="#${t.k}"/></svg><span>${ITEMS[t.k]}</span><span class="ok"></span></div>`).join('');
+let deck=[];
+function status(k){const d=2+rnd(13);return Math.random()<.18?{t:'In use',col:'#2FA552',d:0}:d>=7?{t:`Idle ${d}d`,col:'#E0A100',d}:{t:`Parked ${d}d`,col:'#5B6B83',d}}
+function place(n,tarp){
+  if(deck.length<n)deck=deck.concat(makeDeck().filter(k=>!deck.includes(k)&&!targets.some(t=>t.k===k)));
+  const keys=deck.splice(0,n).filter(k=>!targets.some(t=>t.k===k)),free=shuffle([...SLOTS.keys()].filter(s=>!targets.some(t=>t.slot===s)));
+  const tarpJ=tarp?rnd(keys.length):-1;
+  keys.forEach((k,j)=>{const s=free[j],[x,y,r]=SLOTS[s],[dx,dy]=COVER[s],m=Math.hypot(dx,dy),D=j===tarpJ?36:40;
+    targets.push({k,x,y,r,slot:s,found:false,ph:phase,tray:true,st:status(k),cov:{type:j===tarpJ?'tarp':'tree',x:x+dx/m*D,y:y+dy/m*D,lifted:false}})});
+  markSeen(keys);draw();
 }
+const LIFT={tarp:'translate(-34px,-16px) rotate(-38deg) scale(.85)',tree:'translate(46px,-34px) scale(.72)'};
+function draw(){
+  $('items').innerHTML=targets.map(t=>`<use href="#${t.k}" transform="translate(${t.x} ${t.y}) rotate(${t.r}) scale(.6)"/>`).join('');
+  $('covers').innerHTML=targets.map((t,i)=>{const c=t.cov,st=c.lifted?` style="transform:${LIFT[c.type]}"`:'';return c.type==='tarp'?`<g transform="translate(${c.x} ${c.y}) rotate(${t.r}) scale(1.05)"><use class="cvi" id="cv${i}" href="#tarp"${st}/></g>`:`<g transform="translate(${c.x} ${c.y}) scale(.9)"><use class="cvi rs" id="cv${i}" href="#tree"${st}/></g>`}).join('');
+  $('list').innerHTML=targets.map((t,i)=>t.tray?`<div class="item${t.found?' found':''}" id="it${i}"><svg viewBox="-60 -40 120 80"><use href="#${t.k}"/></svg><span>${ITEMS[t.k]}</span><span class="ok"></span></div>`:'').join('');
+}
+function pinsHTML(){return targets.map((t,i)=>{if(t.found)return '';const lab=`${ITEMS[t.k]} · ${t.st.t}`,w=Math.round(lab.length*12.6+26),right=t.x+30+w<892,lx=right?t.x+28:t.x-28-w;t.lab={x:lx,y:t.y-62,w,h:40};
+  return `<g class="pinG" id="pin${i}" style="animation-delay:${(i*.09).toFixed(2)}s"><circle cx="${t.x}" cy="${t.y}" r="44" fill="${t.st.col}" opacity=".2"/><path d="M${t.x} ${t.y}l-14-26a17 17 0 1 1 28 0z" fill="${t.st.col}" stroke="#fff" stroke-width="4" stroke-linejoin="round" transform="translate(0 -14)"/><circle cx="${t.x}" cy="${t.y-46}" r="6" fill="#fff"/>
+  <rect x="${lx}" y="${t.y-62}" width="${w}" height="40" rx="11" fill="#0E1E3A" stroke="${t.st.col}" stroke-width="3"/><text x="${lx+13}" y="${t.y-35}" font-size="22" font-weight="800" fill="#fff" font-family="Inter,sans-serif">${lab}</text></g>`}).join('')}
 
 /* helpers */
 function toScreen(x,y){const p=$('scene').createSVGPoint();p.x=x;p.y=y;return p.matrixTransform($('scene').getScreenCTM())}
-function floatText(x,y,txt,col){const st=$('stage').getBoundingClientRect(),p=toScreen(x,y),d=document.createElement('div');d.className='float';d.textContent=txt;d.style.cssText=`left:${p.x-st.left}px;top:${p.y-st.top}px;color:${col}`;$('stage').appendChild(d);setTimeout(()=>d.remove(),950)}
+function floatText(x,y,txt,col){const st=$('stage').getBoundingClientRect(),p=toScreen(x,y),d=document.createElement('div');d.className='float';d.textContent=txt;d.style.cssText=`left:${Math.min(Math.max(p.x-st.left,70),st.width-70)}px;top:${p.y-st.top}px;color:${col}`;$('stage').appendChild(d);setTimeout(()=>d.remove(),950)}
 function fx(svg,ms){const g=document.createElementNS(NS,'g');g.innerHTML=svg;$('fx').appendChild(g);if(ms)setTimeout(()=>g.remove(),ms);return g}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.add('hidden'),2200)}
 function flyToTray(t,i){
-  const from=toScreen(t.x,t.y),to=$('it'+i).getBoundingClientRect(),d=document.createElement('div');d.className='fly';
+  const el0=$('it'+i);if(!el0)return;const from=toScreen(t.x,t.y),to=el0.getBoundingClientRect(),d=document.createElement('div');d.className='fly';
   d.innerHTML=`<svg viewBox="-60 -40 120 80" width="64" height="44"><use href="#${t.k}"/></svg>`;document.body.appendChild(d);
-  const a=d.animate([{transform:`translate(${from.x-32}px,${from.y-22}px) scale(1.3)`},{transform:`translate(${(from.x+to.left)/2-32}px,${Math.min(from.y,to.top)-90}px) scale(1.1)`,offset:.45},{transform:`translate(${to.left+8}px,${to.top+to.height/2-22}px) scale(.7)`}],{duration:matchMedia('(prefers-reduced-motion:reduce)').matches?1:650,easing:'ease-in-out'});
-  a.onfinish=()=>{d.remove();const el=$('it'+i);el.classList.add('found','pop');SFX.click()};
+  const a=d.animate([{transform:`translate(${from.x-32}px,${from.y-22}px) scale(1.3)`},{transform:`translate(${(from.x+to.left)/2-32}px,${Math.min(from.y,to.top)-90}px) scale(1.1)`,offset:.45},{transform:`translate(${to.left+8}px,${to.top+to.height/2-22}px) scale(.7)`}],{duration:RM?1:600,easing:'ease-in-out'});
+  a.onfinish=()=>{d.remove();const el=$('it'+i);if(el)el.classList.add('found','pop');SFX.click()};
 }
 function confetti(n=70){const cols=['#2188D9','#6CB8EE','#FFC466','#F4674F','#0EE0C4','#fff'];for(let i=0;i<n;i++){const c=document.createElement('div');c.className='conf';c.style.cssText=`left:${Math.random()*100}vw;background:${cols[i%6]};animation-duration:${1.6+Math.random()*1.6}s;animation-delay:${Math.random()*.4}s;transform:rotate(${rnd(360)}deg)`;document.body.appendChild(c);setTimeout(()=>c.remove(),3800)}}
-function hud(){$('lvl').textContent=`${lv+1}/3`;$('sc').textContent=score;$('tm').textContent=Math.max(0,left);$('pn').textContent=pings;$('ping').disabled=pings===0;
-  const low=left<=10&&running;$('time').classList.toggle('low',low);$('bar').classList.toggle('low',low);$('bar').style.width=Math.max(0,left/lvTotal*100)+'%'}
+const total=()=>left+(phase===1?P2T:0);
+function hud(){$('sc').textContent=score;$('tm').textContent=Math.max(0,total());
+  $('trkS').textContent=phase===2?'ON':'OFF';$('trk').classList.toggle('on',phase===2);
+  const low=total()<=8&&running;$('time').classList.toggle('low',low);$('bar').classList.toggle('low',low);$('bar').style.width=Math.max(0,total()/(P1T+P2T)*100)+'%'}
 
 /* play */
 $('scene').addEventListener('pointerdown',e=>{
   if(!running||paused)return;
   const pt=$('scene').createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform($('scene').getScreenCTM().inverse());
+  if(alertS==='on'&&al&&Math.hypot(al.x-p.x,al.y-p.y)<HIT+16){catchRunner();return}
   let best=null,bd=1e9;for(const t of targets){if(t.found)continue;const d=Math.hypot(t.x-p.x,t.y-p.y);if(d<bd){bd=d;best=t}}
   if(best&&bd<HIT){find(best);return}
+  if(phase===2)for(const t of targets){const L=t.lab;if(!t.found&&L&&p.x>L.x-6&&p.x<L.x+L.w+6&&p.y>L.y-8&&p.y<L.y+L.h+8){find(t);return}}
   for(const [i,t] of targets.entries()){const c=t.cov;if(c.lifted)continue;if(Math.hypot(c.x-p.x,c.y-p.y)<CHIT){lift(t,i);return}}
   for(const [i,[x,y]] of TREES.entries())if(Math.hypot(x-p.x,y-p.y)<28){poke('tr'+i,x,y,'tree');return}
   for(const [x,y] of COWS)if(Math.hypot(x-p.x,y-p.y)<30){pokes++;SFX.moo();floatText(x,y,'Moo','#fff');vib(20);return}
@@ -317,17 +354,17 @@ $('scene').addEventListener('pointerdown',e=>{
 function leaves(x,y){fx([0,1,2,3,4].map(k=>`<ellipse class="leaf" style="--dx:${rnd(60)-30}px;animation-delay:${k*.06}s" cx="${x+rnd(40)-20}" cy="${y+rnd(30)-15}" rx="6" ry="3.5" fill="${k%2?'#6BAA3F':'#9CD255'}"/>`).join(''),1300)}
 function poke(id,x,y,k){pokes++;const el=$(id);el.classList.remove('rustle');void el.getBBox();el.classList.add('rustle');
   if(k==='tree'){SFX.rustle();leaves(x,y)}else if(k==='tarp')SFX.flap();else SFX.thump();vib(15)}
-function lift(t,i){const c=t.cov,el=$('cv'+i);c.lifted=true;pokes++;
-  if(c.type==='tarp'){el.style.transform='translate(-34px,-16px) rotate(-38deg) scale(.85)';SFX.peek();floatText(c.x,c.y-30,'Peek!','#FFC466')}
-  else{el.style.transform='translate(46px,-34px) scale(.72)';SFX.rustle();leaves(c.x,c.y)}vib(20)}
+function lift(t,i){const c=t.cov,el=$('cv'+i);c.lifted=true;pokes++;el.style.transform=LIFT[c.type];
+  if(c.type==='tarp'){SFX.peek();floatText(c.x,c.y-30,'Peek!','#FFC466')}else{SFX.rustle();leaves(c.x,c.y)}vib(20)}
 function find(t){
-  t.found=true;const i=targets.indexOf(t),now=Date.now();streak=(lastFind&&now-lastFind<5000)?streak+1:0;lastFind=now;
-  const pts=100*(streak+1);score+=pts;hud();
+  t.found=true;const i=targets.indexOf(t),now=Date.now();streak=(lastFind&&now-lastFind<4000)?streak+1:0;lastFind=now;
+  const base=phase===1?200:100,pts=base*(streak+1);score+=pts;hud();
+  const pin=$('pin'+i);if(pin)pin.remove();
   fx(`<circle class="burst" cx="${t.x}" cy="${t.y}" r="40"/>${[0,45,90,135,180,225,270,315].map(a=>`<path class="spark" d="M${t.x} ${t.y-34}v-14" transform="rotate(${a} ${t.x} ${t.y})"/>`).join('')}`,700);
   fx(`<circle cx="${t.x}" cy="${t.y}" r="40" fill="none" stroke="#2188D9" stroke-width="6"/><circle cx="${t.x}" cy="${t.y}" r="40" fill="#2188D9" opacity=".15"/>`);
-  floatText(t.x,t.y,streak?`COMBO x${streak+1}  +${pts}`:`+${pts}`,streak?'#FFC466':'#fff');
+  if(phase===2&&t.st.d>=7)floatText(t.x,t.y,`Idle ${t.st.d} days  +${pts}`,'#FFC466');else floatText(t.x,t.y,streak?`COMBO x${streak+1}  +${pts}`:`+${pts}`,streak?'#FFC466':'#fff');
   streak?SFX.combo(streak):SFX.ding();vib(30);flyToTray(t,i);
-  if(targets.every(x=>x.found))setTimeout(levelClear,450);
+  check();
 }
 function miss(x,y){
   misses++;streak=0;left=Math.max(0,left-2);hud();
@@ -336,79 +373,115 @@ function miss(x,y){
   const st=$('stage');st.classList.remove('shake');void st.offsetWidth;st.classList.add('shake');
   if(left<=0)timeUp();
 }
-$('ping').addEventListener('click',()=>{
-  if(!running||paused||pings<=0)return;const open=targets.filter(t=>!t.found);if(!open.length)return;
-  const t=open[rnd(open.length)];t.pinged=true;pings--;pingsUsed++;hud();
-  fx(`<circle class="ring" cx="${t.x}" cy="${t.y}" r="40"/><circle class="ring" style="animation-delay:.45s" cx="${t.x}" cy="${t.y}" r="40"/><circle class="ring" style="animation-delay:.9s" cx="${t.x}" cy="${t.y}" r="40"/>`,2800);
-  SFX.ping();vib([20,80,20]);toast(`Tag ping: the ${ITEMS[t.k].toLowerCase()} is right here`);
-});
+function check(){
+  const open=targets.some(t=>!t.found);
+  if(phase===1&&!open){setTimeout(switchOn,450);return}
+  if(phase===2&&!open){if(alertS==='pending')spawnRunner();else if(alertS!=='on')setTimeout(()=>finish(true),500)}
+}
 $('snd').addEventListener('click',()=>{sound=!sound;$('wave').classList.toggle('hidden',!sound);$('mute').classList.toggle('hidden',sound);$('snd').setAttribute('aria-label',sound?'Sound on':'Sound off')});
-function tick(){if(paused)return;left--;used++;lvUsed++;hud();if(left<=10&&left>0)SFX.tick();if(left<=0)timeUp()}
+function tick(){if(paused||!running)return;left--;if(phase===2){p2used++;if(p2used>=ALERT_AT&&alertS==='pending')spawnRunner()}hud();if(total()<=8&&total()>0)SFX.tick();if(left<=0)timeUp()}
+function timeUp(){if(!running)return;if(phase===1)switchOn();else{stop();finish(false)}}
+
+/* phase 2: tracking switches on */
+function switchOn(){
+  if(phase!==1||!running)return;running=false;clearInterval(timer);
+  const found=targets.filter(t=>t.found).length,early=found===N1?left:0;p1={found,of:N1,secs:P1T-left};score+=early*10;
+  phase=2;targets.forEach(t=>t.tray=!t.found);
+  $('switch').classList.remove('hidden');SFX.power();vib([30,60,30,60,120]);hud();
+  setTimeout(()=>{
+    place(N2,false);$('switch').classList.add('hidden');$('trayH').textContent='Find these · Tracking on';
+    $('pins').innerHTML=pinsHTML();targets.filter(t=>!t.found).forEach((t,i)=>setTimeout(()=>SFX.pin(i),i*90));
+    left=P2T;p2used=0;lastFind=0;streak=0;hud();
+    running=true;musicOn(165);timer=setInterval(tick,1000);
+  },RM?900:1900);
+}
+
+/* the after-hours alert: one piece of kit leaves the farm. Tap it before it reaches the road's end */
+function spawnRunner(){
+  if(alertS!=='pending')return;alertS='on';
+  const k=shuffle(RUNNERS.filter(r=>!targets.some(t=>t.k===r)))[0]||'skd';al={k,x:600,y:760,ms:0,last:performance.now()};
+  $('tint').setAttribute('opacity','.42');
+  $('runner').innerHTML=`<g id="rg"><circle class="ring" r="40" style="stroke:#F4674F"/><circle class="ring" r="40" style="stroke:#F4674F;animation-delay:.5s"/><use href="#${k}" transform="scale(.62)" filter="url(#sh)"/><path d="M0 0l-14-26a17 17 0 1 1 28 0z" fill="#F4674F" stroke="#fff" stroke-width="4" transform="translate(0 -18)"/><circle cy="-50" r="6" fill="#fff"/></g>`;
+  showAlert(`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#F4674F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span><b>${ITEMS[k]} moved after hours</b>Left the farm yard. Tap it before it's gone.</span>`,false);
+  SFX.alarm();vib([100,60,100,60,100]);requestAnimationFrame(runStep);
+}
+function runStep(ts){
+  if(alertS!=='on')return;if(!paused&&running)al.ms+=ts-al.last;al.last=ts;
+  const r=$('route'),L=r.getTotalLength(),pt=r.getPointAtLength(Math.min(1,al.ms/AL_MS)*L);al.x=pt.x;al.y=pt.y;
+  const g=$('rg');if(g)g.setAttribute('transform',`translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+  if(al.ms>=AL_MS){runnerGone();return}requestAnimationFrame(runStep);
+}
+function showAlert(html,ok){const a=$('alert');a.innerHTML=html;a.classList.toggle('ok',ok);a.classList.remove('hidden');a.style.animation='none';void a.offsetWidth;a.style.animation=''}
+function catchRunner(){
+  alertS='caught';score+=500;hud();const {x,y,k}=al;$('runner').innerHTML='';$('tint').setAttribute('opacity','0');
+  fx(`<circle class="burst" cx="${x}" cy="${y}" r="46"/>`,700);floatText(x,y,'Stopped! +500','#0EE0C4');SFX.win();vib([40,40,120]);
+  showAlert(`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#0E9F8E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span><b>Alert handled</b>The ${low(k)} is staying on the farm.</span>`,true);
+  setTimeout(()=>$('alert').classList.add('hidden'),2400);check();
+}
+function runnerGone(){
+  alertS='missed';$('runner').innerHTML='';$('tint').setAttribute('opacity','0');SFX.lose();vib(200);
+  showAlert(`<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#F4674F" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg><span><b>The ${low(al.k)} left the farm</b>At least you know when and where it went.</span>`,false);
+  setTimeout(()=>$('alert').classList.add('hidden'),2400);check();
+}
 
 function countdown(cb){
   const c=$('count');c.classList.remove('hidden');let n=3;
-  const step=()=>{c.innerHTML=`<span>${n||'GO!'}</span>`;n?SFX.cnt():SFX.go();vib(n?15:60);if(n--){setTimeout(step,700)}else setTimeout(()=>{c.classList.add('hidden');cb()},600)};step();
+  const step=()=>{c.innerHTML=`<span>${n||'GO!'}</span>`;n?SFX.cnt():SFX.go();vib(n?15:60);if(n--){setTimeout(step,650)}else setTimeout(()=>{c.classList.add('hidden');cb()},550)};step();
 }
-function startLevel(i){
-  lv=i;const L=LEVELS[i];setup(L.n);left=lvTotal=L.t;pings=Math.min(3,pings+1);lastFind=0;streak=0;lvUsed=0;markSeen(targets.map(t=>t.k));
-  $('tint').setAttribute('opacity',i===2?'.5':i===1?'.08':'0');$('trayH').textContent=`Find these · ${L.name}`;
-  $('ov').classList.add('hidden');$('replay').classList.add('hidden');$('ping').classList.remove('hidden');$('pause').classList.remove('hidden');
-  hud();toast(`Level ${i+1} of 3: ${L.name}`);countdown(()=>{running=true;paused=false;musicOn();clearInterval(timer);timer=setInterval(tick,1000)});
-}
-function newGame(){deck=makeDeck();try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}score=0;pings=0;misses=0;pingsUsed=0;used=0;log=[];pokes=0;startLevel(0)}
-
+function reset(){stop();finished=false;targets=[];phase=1;score=0;misses=0;pokes=0;p2used=0;p1=null;alertS='pending';al=null;streak=0;lastFind=0;
+  $('pins').innerHTML='';$('runner').innerHTML='';$('fx').innerHTML='';$('tint').setAttribute('opacity','0');$('alert').classList.add('hidden');$('switch').classList.add('hidden');
+  deck=makeDeck();place(N1,true);left=P1T;$('trayH').textContent='Find these · By hand';hud()}
+function newGame(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+  reset();$('ov').classList.add('hidden');$('replay').classList.add('hidden');$('pause').classList.remove('hidden');
+  toast('Tracking is off. Search by hand!');countdown(()=>{running=true;paused=false;musicOn();clearInterval(timer);timer=setInterval(tick,1000)})}
 function stop(){running=false;clearInterval(timer);musicOff();hud()}
+
 const STAR=on=>`<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z" fill="${on?'#FFC466':'#E3E9F1'}" stroke="${on?'#C88A1E':'none'}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
 const stars=n=>`<div class="stars">${[0,1,2].map(i=>STAR(i<n).replace('<svg',`<svg style="animation-delay:${.15+i*.18}s"`)).join('')}</div>`;
 const X_BTN='<button class="closeX" id="close" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#000F2B" stroke-width="2.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
 function panel(html){$('ov').innerHTML=`<div class="panel">${html}</div>`;$('ov').classList.remove('hidden')}
-
-const NAMES=['Morning','Midday','Sunset'];
-function record(cleared,st){log.push({marks:targets.map(t=>t.found?(t.pinged?'p':'f'):'x'),secs:lvUsed,cleared,st})}
-const miniStar=on=>`<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.6 6.6-.8z" fill="${on?'#FFC466':'#D5DCE6'}"/></svg>`;
-function lmap(){return `<div class="lmap">${NAMES.map((n,i)=>{const l=log[i],cls=l&&l.cleared?'done':i===log.length?'next':'';
-  return `${i?`<span class="lk${l&&l.cleared?' done':''}"></span>`:''}<div class="node ${cls}"><i>${l&&l.cleared?'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>':i+1}</i>${n}${l&&l.cleared?`<span class="st">${[0,1,2].map(k=>miniStar(k<l.st)).join('')}</span>`:''}</div>`}).join('')}</div>`}
-function gridHTML(){return `<div class="grid">${log.map((l,i)=>`<div class="r"><b>${NAMES[i]}</b>${l.marks.map(m=>`<span class="sq${m==='f'?'':' '+m}"></span>`).join('')}<em>${l.cleared?l.secs+'s':'time up'}</em></div>`).join('')}</div>
-  <div class="legend"><span><i class="sq"></i>Found</span><span><i class="sq p"></i>Found with a ping</span><span><i class="sq x"></i>Missed</span></div>`}
-function shareText(){const sq={f:'\u{1F7E6}',p:'\u{1F7E9}',x:'\u2B1C'};
-  return `Lost on the Lot: ${score} points\n`+log.map((l,i)=>`${NAMES[i]} ${l.marks.map(m=>sq[m]).join('')} ${l.cleared?l.secs+'s':'time up'}`).join('\n')+`\nCan you beat it?`+(GAME_URL?`\n${GAME_URL}`:'')}
-function levelClear(){
-  stop();const bonus=left*10;score+=bonus;hud();SFX.win();vib([40,60,40,60,120]);confetti();
-  const st=left>=20?3:left>=8?2:1;record(true,st);
-  if(lv<2){panel(`${stars(st)}<h1>Level ${lv+1} clear!</h1>${lmap()}<div class="score">${score}</div><div class="stat"><span>Time bonus +${bonus}</span><span>${left}s left</span></div>
-    <p>Next: <b>${LEVELS[lv+1].name}</b>. ${LEVELS[lv+1].n} items to find, and you get one more ping.</p><button class="btn" id="nxt" style="width:100%;min-height:54px;font-size:19px">Next level</button>`);
-    $('nxt').onclick=()=>startLevel(lv+1);}
-  else setTimeout(()=>final(true,st),300);
-}
-function timeUp(){
-  if(!running)return;stop();record(false,0);SFX.lose();vib(300);
-  for(const t of targets)if(!t.found)fx(`<circle class="ring" cx="${t.x}" cy="${t.y}" r="40"/><circle class="ring" style="animation-delay:.6s" cx="${t.x}" cy="${t.y}" r="40"/>`);
-  setTimeout(()=>final(false,0),1500);
-}
-const BADGES=[['Curious','Poked 8 things on the farm',()=>pokes>=8,'<path d="M9 11V5a2 2 0 0 1 4 0v6M13 10V8a2 2 0 0 1 4 0v5c0 4-3 8-7 8s-6-3-7-6l-1-3a2 2 0 0 1 3-1l2 3"/>'],['Eagle eye','No wrong taps',()=>misses===0,'<circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>'],
- ['Solo finder','No pings used',()=>pingsUsed===0,'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'],
- ['Speed run','All 3 levels in under 75s',()=>used<75,'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'],
- ['Lot boss','Cleared all 3 levels',()=>lv===2,'<path d="M7 4h10v5a5 5 0 0 1-10 0zM5 4H2v2a4 4 0 0 0 5 3M19 4h3v2a4 4 0 0 1-5 3M9 21h6M12 14v7"/>']];
-function final(won,st){
+const ICO=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2188D9" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I_PIN='<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/>',I_IDLE='<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',I_BELL='<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/>';
+let res={};
+function shareText(){const sq=(n,of)=>'\u{1F7E6}'.repeat(n)+'⬜'.repeat(of-n);
+  return `Lost on the Lot: ${score} points\nBy hand ${sq(res.f1,res.o1)}\nWith tracking ${sq(res.f2,res.o2)}\nAfter-hours alert ${alertS==='caught'?'✅ caught':'❌ missed'}\nCan you beat it?\n${GAME_URL}`}
+const BADGES=[['Eagle eye','No wrong taps',()=>misses===0,'<circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>'],
+ ['Bare hands','Found all 3 by hand',()=>p1&&p1.found===N1,'<path d="M9 11V5a2 2 0 0 1 4 0v6M13 10V8a2 2 0 0 1 4 0v5c0 4-3 8-7 8s-6-3-7-6l-1-3a2 2 0 0 1 3-1l2 3"/>'],
+ ['Night watch','Caught the after-hours move',()=>alertS==='caught',I_BELL],
+ ['Full count','Every item accounted for',()=>targets.every(t=>t.found),'<path d="M5 12l5 5 9-10"/>']];
+function finish(won){
+  if(finished)return;finished=true;
+  stop();if(alertS==='on'){alertS='missed';$('runner').innerHTML=''}
+  const bonus=won?left*10:0;score+=bonus;hud();
+  const p2=targets.filter(t=>t.ph===2||(t.ph===1&&t.tray)),f2=p2.filter(t=>t.found).length;
+  res={f1:p1?p1.found:0,o1:N1,f2,o2:p2.length};
+  const caught=alertS==='caught',st=(won?1:0)+(caught?1:0)+(misses===0&&res.f1===N1?1:0);
+  won?(SFX.win(),confetti()):(SFX.lose());vib(won?[40,60,40,60,120]:300);
+  if(!won)for(const t of targets)if(!t.found)fx(`<circle class="ring" cx="${t.x}" cy="${t.y}" r="40"/>`);
   const prev=G.best,isBest=score>prev;if(isBest)G.best=score;
-  const found=targets.filter(t=>t.found).length,earned=BADGES.map(b=>[b,(won||b[0]==='Curious')&&b[2]()]);
-  if(isBest&&score>0)confetti(40);
-  const title=won?'Lot cleared!':'Time’s up!';
-  const msg=won?'You found every piece of equipment. On a real site you wouldn’t have to search: trackers and BLE tags show every tractor, trailer and tool on one map.'
-    :`You reached level ${lv+1} and found ${found} of ${targets.length} here. The rings show where the rest were hiding. With trackers and BLE tags, ZenduONE would have shown you all of them on one map.`;
-  panel(`${X_BTN}${stars(won?st:0)}<h1>${title}</h1><div class="score">${score}</div>${isBest&&score>0?'<div class="best">New personal best!</div>':(Math.max(prev,score)?`<div class="best">Personal best: ${Math.max(prev,score)}</div>`:'')}
-    <div class="stat"><span>Level ${lv+1} of 3</span><span>Wrong taps ${misses}</span><span>Pings used ${pingsUsed}</span></div>
-    ${gridHTML()}<div class="badges">${earned.map(([b,on])=>`<span class="badge${on?'':' off'}" title="${b[1]}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${b[3]}</svg>${b[0]}</span>`).join('')}</div>
-    <p>${msg}</p><div class="row pair"><button class="btn" id="again">Play again</button><button class="btn ghost" id="share">Copy my result</button></div><div id="copied" class="copied"></div><a class="btn site" href="${URL_CTA}" target="_blank" rel="noopener">See how we track equipment <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>`);
+  const idle=targets.filter(t=>t.st.d>=7).sort((a,b)=>b.st.d-a.st.d)[0];
+  const secs2=P2T-left;
+  setTimeout(()=>{panel(`${X_BTN}${stars(st)}<h1>${won&&caught?'Lot under control!':won?'One got away!':'Time’s up!'}</h1><div class="score">${score}</div>${isBest&&score>0?'<div class="best">New personal best!</div>':(prev?`<div class="best">Personal best: ${Math.max(prev,score)}</div>`:'')}
+    <div class="cmp"><div>By hand<b>${res.f1} of ${res.o1}</b>found in ${p1?p1.secs:P1T}s</div><div class="z">With Zenduit tracking<b>${res.f2} of ${res.o2}</b>found in ${secs2}s</div></div>
+    <ul class="take">
+     <li>${ICO(I_PIN)}<span><b>One map for everything.</b> Trackers on vehicles and equipment, BLE tags on tools, so you stop searching.</span></li>
+     <li>${ICO(I_IDLE)}<span><b>Idle kit gets flagged.</b> ${idle?`Your ${low(idle.k)} had sat for ${idle.st.d} days. Use it before you rent another.`:'Use what you have before you rent or buy more.'}</span></li>
+     <li>${ICO(I_BELL)}<span><b>After-hours moves send an alert.</b> ${caught?'You stopped the '+low(al.k)+' in time.':'You find out while there’s still time to act.'}</span></li>
+    </ul>
+    <div class="badges" style="margin-top:12px">${BADGES.map(b=>{const on=!!b[2]();return `<span class="badge${on?'':' off'}" title="${b[1]}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${b[3]}</svg>${b[0]}</span>`}).join('')}</div>
+    <div class="row pair"><button class="btn ghost" id="again">Play again</button><button class="btn ghost" id="share">Copy my result</button></div><div id="copied" class="copied"></div>
+    <a class="btn site" href="${URL_CTA}" target="_blank" rel="noopener">See how Zenduit tracks tools <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>`);
+  if(isBest&&score>0&&won)confetti(40);
   $('again').onclick=newGame;
-  $('close').onclick=()=>{$('ov').classList.add('hidden');$('ping').classList.add('hidden');$('pause').classList.add('hidden');$('replay').classList.remove('hidden')};
+  $('close').onclick=()=>{$('ov').classList.add('hidden');$('pause').classList.add('hidden');$('replay').classList.remove('hidden')};
   $('share').onclick=async()=>{const t=shareText();try{await navigator.clipboard.writeText(t);$('copied').textContent='Copied. Paste it in a comment!'}catch(e){$('copied').textContent='Copy blocked here. Select and copy:';const pre=document.createElement('pre');pre.style.cssText='text-align:left;font-size:13px;white-space:pre-wrap;user-select:text;-webkit-user-select:text';pre.textContent=t;$('copied').after(pre)}};
+  },won?300:1400);
 }
 $('replay').addEventListener('click',newGame);
 
 function pause(){if(!running||paused)return;paused=true;musicOff();
-  panel(`<h1>Paused</h1><p>Level ${lv+1} · ${left}s left · Score ${score}</p><button class="btn" id="resume" style="width:100%;min-height:54px;font-size:19px">Resume</button>`);
-  $('resume').onclick=()=>{$('ov').classList.add('hidden');paused=false;musicOn()}}
+  panel(`<h1>Paused</h1><p>${total()}s left · Score ${score}</p><button class="btn" id="resume" style="width:100%;min-height:54px;font-size:19px">Resume</button>`);
+  $('resume').onclick=()=>{$('ov').classList.add('hidden');paused=false;musicOn(phase===2?165:210)}}
 $('pause').addEventListener('click',pause);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').classList.contains('hidden')&&$('close'))$('close').click()});
@@ -416,15 +489,15 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('ov').classList.contains(
 function intro(){
   const b=G.best;
   panel(`<svg viewBox="-60 -40 120 80" width="96" height="64"><use href="#gen"/></svg>
-  <h1>Lost on the Lot</h1><p>Equipment is hiding all over this farm. Find every item on your list before the clock runs out. Three levels, each one harder.</p>
-  <div class="tip"><svg viewBox="-22 -22 44 44" width="34" height="34" style="color:#0E9F8E"><use href="#radar"/></svg><span><b>Stuck?</b> Use a ping. It shows where a tagged item is, just like a BLE tag. You get one per level.</span></div>
-  <div class="tip"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#F4674F" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Be quick.</b> Wrong taps cost 2 seconds. Find items back to back for a combo.</span></div>
- <div class="tip"><svg viewBox="-34 -34 68 68" width="34" height="34"><use href="#tree"/></svg><span><b>Look closely.</b> Some equipment is tucked half under trees and tarps. Tap them to move them aside.</span></div>
+  <h1>Lost on the Lot</h1><p>30 seconds on a busy farm. Find the equipment by hand, then switch on Zenduit tracking and feel the difference.</p>
+  <div class="tip"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#F4674F" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>First 12 seconds: by hand.</b> Find what you can. Some kit is half under trees and tarps. Wrong taps cost 2 seconds.</span></div>
+  <div class="tip">${ICO(I_PIN).replace('width="22" height="22"','width="34" height="34"')}<span><b>Then tracking switches on.</b> Trackers and BLE tags put every item on the map. Tap the pins.</span></div>
+  <div class="tip">${ICO(I_BELL).replace('width="22" height="22"','width="34" height="34"').replace('#2188D9','#F4674F')}<span><b>Watch for alerts.</b> If something moves after hours, tap it before it leaves the farm.</span></div>
   ${b?`<div class="best" style="margin-bottom:12px">Your best: ${b}</div>`:''}
   <button class="btn" id="go" style="width:100%;min-height:56px;font-size:20px">Start</button>`);
   $('go').onclick=newGame;
 }
-scene();setup(4);lvTotal=40;left=40;hud();intro();
+scene();deck=makeDeck();place(N1,true);left=P1T;hud();intro();
 }
 </script>
 </body>
